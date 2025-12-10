@@ -1,68 +1,34 @@
-/* import './App.css'
-import {Link, Route, Routes} from "react-router-dom";
-import Products from './components/Products';
-import Product from './components/Product';
-import { useState } from 'react';
-import { useEffect } from 'react';
-
-function App() {
-
-  const [cart,setCart]= useState([]);
-  useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  },[cart]);
-  
-  return (
-    <>
-     <div >
-      <header>
-      <Link to="/"><h1> MERN Ecommerce Project</h1></Link>
-      </header>
-      <main>
-        <Routes>
-          <Route path="/" element={<Products cart={cart} setCart={setCart} />}/>
-          <Route path="/product/:id" element={<Product />} />
-        </Routes>
-      </main>
-     </div>
-    </>
-  )
-}
-
-export default App */
-
-import { use, useEffect, useState } from 'react'
-
+import { useEffect, useState } from 'react'
 import './App.css'
-import {Link, Route, Routes} from "react-router-dom";
-import Products from './components/Products';
-import Product from './components/Product';
-import Cart from './components/Cart';
-import BuyNow from './components/BuyNow';
-import Login from './components/Login';
-import ProtectedRoute from './components/ProtectedRoute';
+import { Link, Route, Routes } from "react-router-dom"
+import Products from './components/Products'
+import Product from './components/Product'
+import Cart from './components/Cart'
+import BuyNow from './components/BuyNow'
+import Login from './components/Login'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
-  const[cart,setCart]=useState([]);
-  const[user,setUser]=useState(localStorage.getItem('user'));
+  const [cart, setCart] = useState([])
+  const [user, setUser] = useState(localStorage.getItem('user'))
   
-  useEffect(()=>{
-    localStorage.setItem("cart",JSON.stringify(cart));
-  },[cart]);
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart))
+  }, [cart])
   
-  useEffect(()=>{
-    setUser(localStorage.getItem('user'));
-  },[]);
+  useEffect(() => {
+    setUser(localStorage.getItem('user'))
+  }, [])
   
   const handleLogout = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('password');
-    setUser(null);
-    alert('Logged out successfully!');
-  };
+    localStorage.removeItem('user')
+    localStorage.removeItem('password')
+    setUser(null)
+    alert('Logged out successfully!')
+  }
+
   return (
-    <>
-     <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
       <header style={{
         backgroundColor: '#343a40',
         padding: '1rem 2rem',
@@ -93,23 +59,13 @@ function App() {
             <button 
               onClick={handleLogout}
               style={{
-                textDecoration: 'none',
                 backgroundColor: '#dc3545',
                 color: 'white',
                 padding: '0.5rem 1rem',
                 borderRadius: '5px',
                 fontWeight: 'bold',
-                transition: 'all 0.3s',
                 border: 'none',
                 cursor: 'pointer'
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.backgroundColor = '#c82333';
-                e.target.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.backgroundColor = '#dc3545';
-                e.target.style.transform = 'translateY(0)';
               }}
             >🚪 Logout</button>
           ) : (
@@ -121,16 +77,7 @@ function App() {
                 color: 'white',
                 padding: '0.5rem 1rem',
                 borderRadius: '5px',
-                fontWeight: 'bold',
-                transition: 'all 0.3s'
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.backgroundColor = '#1e7e34';
-                e.target.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.backgroundColor = '#28a745';
-                e.target.style.transform = 'translateY(0)';
+                fontWeight: 'bold'
               }}
             >🔐 Login</Link>
           )}
@@ -142,16 +89,7 @@ function App() {
               color: 'white',
               padding: '0.5rem 1rem',
               borderRadius: '5px',
-              fontWeight: 'bold',
-              transition: 'all 0.3s'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.backgroundColor = '#0056b3';
-              e.target.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.backgroundColor = '#007bff';
-              e.target.style.transform = 'translateY(0)';
+              fontWeight: 'bold'
             }}
           >🛍️ Cart ({cart.length})</Link>
         </div>
@@ -171,12 +109,9 @@ function App() {
             </ProtectedRoute>
           } />
           <Route path="/login" element={<Login />} />
-
-
         </Routes>
       </main>
-     </div>
-    </>
+    </div>
   )
 }
 
