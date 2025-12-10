@@ -61,7 +61,7 @@ export default function Product() {
           }}>Rs.{product.price}</p>
           
           <Link 
-            to={`/buynow/${product._id}`}
+            to={`/shipping/${product._id}`}
             style={{
               textDecoration: 'none',
               backgroundColor: '#28a745',
